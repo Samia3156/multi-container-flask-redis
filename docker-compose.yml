@@ -1,0 +1,16 @@
+services:
+  web-app:
+    build: .
+    ports:
+      - "5000:5000"
+    depends_on:
+      - redis-db
+
+  redis-db:
+    image: "redis:alpine"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+
+volumes:
+  redis-data:
